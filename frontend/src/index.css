@@ -1,0 +1,245 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #263248;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --primary: #315ce8;
+  --primary-hover: #244bd0;
+  --heading: #17233d;
+  --text: #667085;
+  --muted: #98a2b3;
+  --background: #f5f7fb;
+  --surface: #ffffff;
+  --border: #e8ecf3;
+  --danger: #dc4444;
+  --danger-bg: #fff1f0;
+  --shadow: 0 8px 28px rgba(27, 39, 67, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Main dashboard */
+
+main {
+  width: min(100% - 40px, 960px);
+  margin: 0 auto;
+  padding: 64px 0 80px;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  color: var(--heading);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1.8px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* Dashboard introduction */
+
+main > p:first-of-type {
+  margin-top: 10px;
+  margin-bottom: 36px;
+  color: var(--text);
+  font-size: 16px;
+}
+
+/* Section headings */
+
+main > h2 {
+  margin-bottom: 16px;
+}
+
+/* Note creation form */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  margin-bottom: 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 13px 15px;
+  color: var(--heading);
+  background: #fbfcfe;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(49, 92, 232, 0.1);
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* Buttons */
+
+button {
+  width: fit-content;
+  padding: 11px 20px;
+  color: white;
+  background: var(--primary);
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Notes */
+
+article {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: top;
+  gap: 12px;
+  width: calc(50% - 10px);
+  min-height: 170px;
+  margin: 0 14px 16px 0;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+article:nth-of-type(even) {
+  margin-right: 0;
+}
+
+article p {
+  flex: 1;
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* Delete button */
+
+article button {
+  padding: 8px 13px;
+  color: var(--danger);
+  background: var(--danger-bg);
+  font-size: 13px;
+}
+
+article button:hover {
+  color: white;
+  background: var(--danger);
+}
+
+/* Loading, empty and error messages */
+
+[role="alert"] {
+  margin: 12px 0;
+  padding: 12px 15px;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-radius: 9px;
+  font-size: 14px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 640px) {
+  main {
+    width: min(100% - 28px, 960px);
+    padding: 38px 0 56px;
+  }
+
+  h1 {
+    letter-spacing: -1.2px;
+  }
+
+  form {
+    padding: 18px;
+  }
+
+  article {
+    width: 100%;
+    margin-right: 0;
+  }
+}
