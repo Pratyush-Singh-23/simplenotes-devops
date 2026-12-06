@@ -16,9 +16,9 @@ function App() {
 
   async function loadNotes() {
     try {
-      setError("");
       const data = await getNotes();
       setNotes(data);
+      setError("");
     } catch {
       setError("Unable to load notes. Check the backend connection.");
     } finally {
@@ -27,7 +27,32 @@ function App() {
   }
 
   useEffect(() => {
-    loadNotes();
+    let ignore = false;
+
+    async function fetchInitialNotes() {
+      try {
+        const data = await getNotes();
+
+        if (!ignore) {
+          setNotes(data);
+          setError("");
+        }
+      } catch {
+        if (!ignore) {
+          setError("Unable to load notes. Check the backend connection.");
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void fetchInitialNotes();
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
