@@ -7,7 +7,8 @@ RUN dnf update -y && \
     shadow-utils \
     nodejs22 \
     nodejs22-npm \
-    python3 && \
+    python3 \
+    docker && \
     alternatives --set node /usr/bin/node-22 && \
     dnf clean all
 
