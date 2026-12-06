@@ -5,9 +5,10 @@ RUN dnf update -y && \
     java-25-amazon-corretto-devel \
     git \
     shadow-utils \
-    nodejs \
-    npm \
+    nodejs22 \
+    nodejs22-npm \
     python3 && \
+    alternatives --set node /usr/bin/node-22 && \
     dnf clean all
 
 RUN useradd -m -d /home/jenkins jenkins
