@@ -38,7 +38,7 @@ pipeline {
         stage('Backend Checks') {
             steps {
                 dir('backend') {
-                    sh 'python -m compileall -q .'
+                    sh 'python3 -m compileall -q .'
                 }
             }
         }
