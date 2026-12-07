@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: simplenotes-config
+  namespace: default
+data:
+  DB_HOST: "simplenotes-postgres.cnusww8gy5u5.ap-south-1.rds.amazonaws.com"
+  DB_PORT: "5432"
+  DB_NAME: "simplenotes"
+  DB_USER: "simplenotesAdmin"

@@ -8,12 +8,12 @@ pipeline {
     }
 
     stages {
+
         stage('Build and Analyze') {
-            agent {
-                label 'simplenotes-agent'
-            }
+            agent { label 'simplenotes-agent' }
 
             stages {
+
                 stage('Checkout') {
                     steps {
                         checkout scm
@@ -95,9 +95,7 @@ pipeline {
         }
 
         stage('Build and Push Docker Images') {
-            agent {
-                label 'simplenotes-agent'
-            }
+            agent { label 'simplenotes-agent' }
 
             steps {
                 unstash 'docker-source'
@@ -125,6 +123,63 @@ pipeline {
                             frontendImage.push()
                         }
                     }
+                }
+            }
+        }
+
+        stage('Deploy to EKS') {
+            agent { label 'simplenotes-agent' }
+
+            steps {
+                withCredentials([
+                    string(
+                        credentialsId: 'aws-access-key-id',
+                        variable: 'AWS_ACCESS_KEY_ID'
+                    ),
+                    string(
+                        credentialsId: 'aws-secret-access-key',
+                        variable: 'AWS_SECRET_ACCESS_KEY'
+                    )
+                ]) {
+                    sh '''
+                        set +x
+
+                        export AWS_DEFAULT_REGION=ap-south-1
+
+                        echo "Configuring EKS access..."
+
+                        aws eks update-kubeconfig \
+                            --name simplenotes-eks \
+                            --region ap-south-1
+
+                        echo "Deploying SimpleNotes backend..."
+
+                        kubectl set image deployment/simplenotes-backend \
+                            backend=pratyushsingh23/simplenotes-backend:${IMAGE_TAG} \
+                            -n default
+
+                        echo "Deploying SimpleNotes frontend..."
+
+                        kubectl set image deployment/simplenotes-frontend \
+                            frontend=pratyushsingh23/simplenotes-frontend:${IMAGE_TAG} \
+                            -n default
+
+                        echo "Waiting for backend rollout..."
+
+                        kubectl rollout status deployment/simplenotes-backend \
+                            -n default --timeout=180s
+
+                        echo "Waiting for frontend rollout..."
+
+                        kubectl rollout status deployment/simplenotes-frontend \
+                            -n default --timeout=180s
+
+                        echo "Final deployment status:"
+
+                        kubectl get deployments -n default
+
+                        echo "SimpleNotes deployment completed successfully!"
+                    '''
                 }
             }
         }
